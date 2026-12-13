@@ -1371,7 +1371,12 @@ body[data-page="case"] :is(#case, .foot) {
 
 body[data-page="case"] #case {
   --bg: #000;
+  --display: var(--bg);
   color-scheme: dark;
+}
+
+#case :is(.case-film-control, .case-original-video) {
+  background: var(--display);
 }
 
 body[data-page="case"] #case .pill:hover,

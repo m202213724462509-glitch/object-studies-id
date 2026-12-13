@@ -1355,3 +1355,30 @@ body[data-page=showcase] .reading-progress { background: #d5e6c8; }
   #case .case-next-project { padding-block: clamp(30px,6vw,64px); }
   #case .case-next-project img { height: clamp(160px,52vw,320px); }
 }
+
+/* Dark canvas for expanded project pages */
+:root:has(body[data-page="case"]),
+body[data-page="case"] {
+  background: #000;
+}
+
+body[data-page="case"] :is(#case, .foot) {
+  --ink: #f5f4f0;
+  --muted: #b9b7b3;
+  --line: #666;
+  color: var(--ink);
+}
+
+body[data-page="case"] #case {
+  --bg: #000;
+  color-scheme: dark;
+}
+
+body[data-page="case"] #case .pill:hover,
+body[data-page="case"] #case .views :is(.view-tabs button, .compare)[aria-pressed="true"] {
+  color: var(--bg);
+}
+
+body[data-page="case"] :is(#case, .foot) :is(a, button, summary, select):focus-visible {
+  outline-color: var(--ink);
+}

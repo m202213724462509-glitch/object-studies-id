@@ -669,17 +669,75 @@ const finishes = {"charge":["荧光黄外壳 / 深色面板","Fluorescent yellow
 const smoothMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
 let filter='all';
 function indexCode(slug){return 'WS—'+String(order.indexOf(slug)+1).padStart(2,'0')}
-function renderArchive(){
- const allNames=lang?['All','Appliances','Electronics','Equipment']:['全部','小家电','消费电子','设备工具'];
- document.querySelector('.filters').innerHTML=allNames.map((name,i)=>{const value=i===0?'all':String(i-1);return '<button type="button" data-filter="'+value+'" aria-pressed="'+(filter===value)+'">'+name+'</button>';}).join('');
- const visible=projects.filter(([slug])=>filter==='all'||String(categoryById[slug])===filter);
- document.querySelector('#project-count').textContent=lang?visible.length+' / '+projects.length+' PROJECTS':visible.length+' / '+projects.length+' 件作品';
- document.querySelector('#projects').dataset.filter=filter;
- document.querySelector('#projects').innerHTML=visible.map(([slug,title,type])=>'<a class="card" data-project="'+slug+'" href="#case/'+slug+'" style="--project:'+palette[slug]+'"><figure><img src="'+src(slug,['cooler','lumos'].includes(slug)?'cover':0)+'" '+(slug==='mirror'?'fetchpriority="high"':'loading="lazy"')+' alt=""></figure><div class="card-title"><h3>'+choose(title)+'</h3><span>'+indexCode(slug)+'</span></div><p class="card-type">'+choose(type)+'</p></a>').join('');
+const work = document.querySelector('#work');
+const workFilters = work.querySelector('.work-filters');
+const workRadio = projects.find(([slug]) => slug === 'radio');
+const workTileOrder = [
+ 'radio', 'laser', 'minipc', 'cloud', 'baofengatthree', 'litter', 'cooler', 'charge',
+ 'power', 'aqua', 'bank', 'lumos', 'moto', 'standingcharger', 'wallcharger', 'alervitesatone'
+];
+const workViews = {
+ radio: 1, laser: 2, minipc: 'detail-2', cloud: 1, baofengatthree: 2,
+ litter: 0, cooler: 'cover', charge: 1, power: 0, aqua: 0, bank: 1,
+ lumos: 'cover', moto: 0, standingcharger: 0, wallcharger: 0, alervitesatone: 0
+};
+
+function renderWorkHero() {
+ const [slug, title, type, , , , scope] = workRadio;
+ const code = indexCode(slug);
+ work.querySelector('.work-hero').innerHTML = `
+   <div class="work-hero-title">
+     <p class="work-kicker">${lang ? 'Featured object' : '精选作品'}</p>
+     <h1>${code}</h1>
+   </div>
+   <div class="work-hero-art">
+     <img src="${src(slug, 0)}" alt="" fetchpriority="high" decoding="async">
+   </div>
+   <div class="work-hero-summary">
+     <a class="work-hero-link" href="#case/${slug}">${choose(title)} <span class="work-arrow" aria-hidden="true">↗</span></a>
+     <dl class="work-facts">
+       <div><dt>${lang ? 'Category' : '项目类别'}</dt><dd>${choose(type)}</dd></div>
+       <div><dt>${lang ? 'Design scope' : '设计范围'}</dt><dd>${choose(scope)}</dd></div>
+       <div><dt>${lang ? 'Project ID' : '项目编号'}</dt><dd>${code}</dd></div>
+     </dl>
+   </div>`;
 }
-document.querySelector('.filters').addEventListener('click',event=>{
- const button=event.target.closest('[data-filter]');if(!button)return;
- filter=button.dataset.filter;renderArchive();document.querySelector('[data-filter="'+filter+'"]').focus();
+
+function renderArchive() {
+ const names = lang ? ['All', 'Appliances', 'Electronics', 'Equipment'] : ['全部', '小家电', '消费电子', '设备工具'];
+ workFilters.innerHTML = names.map((name, index) => {
+   const value = index === 0 ? 'all' : String(index - 1);
+   return `<button type="button" data-filter="${value}" aria-pressed="${filter === value}">${name}</button>`;
+ }).join('');
+ const extraProjects = projects.map(([slug]) => slug).filter(slug => !workTileOrder.includes(slug));
+ const workOrder = [...workTileOrder, ...extraProjects];
+ const visible = workOrder
+   .filter(slug => filter === 'all' || String(categoryById[slug]) === filter)
+   .map(slug => projects.find(project => project[0] === slug));
+ work.querySelector('#project-count').textContent = lang
+   ? `${visible.length} / ${projects.length} projects`
+   : `${visible.length} / ${projects.length} 件作品`;
+ const grid = work.querySelector('#projects');
+ grid.dataset.filter = filter;
+ grid.innerHTML = visible.map(([slug, title, type]) => `
+   <a class="work-tile" data-project="${slug}" href="#case/${slug}">
+     ${slug === 'radio' ? `<span class="work-tile-word" aria-hidden="true">${indexCode(slug)}</span>` : ''}
+     <img class="work-tile-image" src="${src(slug, workViews[slug] ?? 0)}" alt="" loading="lazy" decoding="async">
+     <div class="work-tile-copy">
+       <p class="work-tile-code">${indexCode(slug)}</p>
+       <h3>${choose(title)}</h3>
+       <p class="work-tile-type">${choose(type)}</p>
+     </div>
+     <span class="work-arrow" aria-hidden="true">↗</span>
+   </a>`).join('');
+}
+
+workFilters.addEventListener('click', event => {
+ const button = event.target.closest('[data-filter]');
+ if (!button || button.dataset.filter === filter) return;
+ filter = button.dataset.filter;
+ renderArchive();
+ workFilters.querySelector(`[data-filter="${filter}"]`).focus();
 });
 function inspectViews(slug,title,captions){
  const stages=[lang?'Overview':'整机',...captions.map(choose)];
@@ -1303,7 +1361,10 @@ function render(){
  document.querySelectorAll('[data-copy]').forEach(el=>el.innerHTML=choose(el.dataset.copy.split('|')));
  document.querySelectorAll('[data-copy-label]').forEach(el=>el.setAttribute('aria-label',choose(el.dataset.copyLabel.split('|'))));
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.lang)===lang)));
- renderArchive();
+ if (location.hash === '#work') {
+   renderWorkHero();
+   renderArchive();
+ }
  const id=location.hash.match(/^#case\/([a-z]+)$/)?.[1];
  const index=projects.findIndex(p=>p[0]===(id==='tank'?'aqua':id));
  const page = standalonePages.find(section => location.hash === '#'+section.id);

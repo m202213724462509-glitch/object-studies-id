@@ -1423,7 +1423,8 @@ function renderShowcase() {
  slideObserver.disconnect();
  slides.innerHTML = projects.map(([slug,title,type],index) => {
   const name = choose(title);
-  const cover = ['cooler','lumos'].includes(slug) ? 'cover' : 0;
+  const cover = slug === 'alervitesatone' ? 'home-orthographic'
+   : ['cooler','lumos'].includes(slug) ? 'cover' : 0;
   const label = choose(['查看项目','View project']);
   return `<section class="showcase-slide" data-slide="${index}" aria-labelledby="showcase-${slug}">
     <a class="showcase-art" href="#case/${slug}" aria-label="${label} · ${name}" tabindex="-1">

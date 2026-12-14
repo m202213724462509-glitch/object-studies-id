@@ -1096,6 +1096,13 @@ body[data-page=showcase] .foot { display: none; }
   min-height: 0;
   object-fit: contain;
 }
+.showcase-art[href="#case/alervitesatone"] {
+  overflow: clip;
+}
+.showcase-art[href="#case/alervitesatone"] img {
+  width: 112%;
+  max-width: 1140px;
+}
 .showcase-caption h2 {
   margin: .42em 0 .6em;
   font-size: clamp(1.45rem, 3vw, 3.25rem);
@@ -1148,6 +1155,7 @@ body[data-page=showcase] .foot { display: none; }
   .showcase-caption { padding-inline: 6px; }
   .showcase-caption h2 { margin-block: .3em .5em; }
   .showcase-art img { max-height: 62svh; }
+  .showcase-art[href="#case/alervitesatone"] img { width: 165%; }
 }
 
 

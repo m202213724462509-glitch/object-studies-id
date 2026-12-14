@@ -1357,17 +1357,21 @@ body[data-page=showcase] .reading-progress { background: #d5e6c8; }
 }
 
 /* Dark canvas for standalone detail pages */
-:root:has(body:is([data-page="case"], [data-page="about"], [data-page="contact"])),
-body:is([data-page="case"], [data-page="about"], [data-page="contact"]):has(#case) {
+:root:has(body:is([data-page="case"], [data-page="work"], [data-page="about"], [data-page="contact"])),
+body:is([data-page="case"], [data-page="work"], [data-page="about"], [data-page="contact"]):has(#case) {
   background: #000;
 }
 
-body:is([data-page="case"], [data-page="about"], [data-page="contact"]) :is(#case, #about, #contact, .foot) {
+body:is([data-page="case"], [data-page="work"], [data-page="about"], [data-page="contact"]) :is(#case, #work, #about, #contact, .foot) {
   --ink: #f5f4f0;
   --muted: #b9b7b3;
   --archive-muted: var(--muted);
   --line: #666;
   color: var(--ink);
+}
+
+body[data-page="work"] #work {
+  --bg: #000;
 }
 
 body[data-page="case"] #case {
@@ -1385,7 +1389,7 @@ body[data-page="case"] #case .views :is(.view-tabs button, .compare)[aria-presse
   color: var(--bg);
 }
 
-body:is([data-page="case"], [data-page="about"], [data-page="contact"]) :is(#case, #about, #contact, .foot) :is(a, button, summary, select):focus-visible {
+body:is([data-page="case"], [data-page="work"], [data-page="about"], [data-page="contact"]) :is(#case, #work, #about, #contact, .foot) :is(a, button, summary, select):focus-visible {
   outline-color: var(--ink);
 }
 

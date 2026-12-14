@@ -1413,6 +1413,15 @@ const slideObserver = new IntersectionObserver(entries => {
  }
 }, {threshold: .55});
 
+const showcaseViews = {
+ laser: 'home-orthographic', cooler: 'home-orthographic', charge: 'home-orthographic',
+ litter: 'home-orthographic', power: 'home-orthographic', bank: 'home-orthographic',
+ aqua: 3, radio: 'home-orthographic', moto: 'home-orthographic',
+ cloud: 'home-orthographic', lumos: 'detail-1', minipc: 'home-orthographic',
+ standingcharger: 1, wallcharger: 'home-orthographic',
+ baofengatthree: 'home-orthographic', alervitesatone: 'home-orthographic'
+};
+
 function renderShowcase() {
  if (!hasOpenedShowcase) {
   hasOpenedShowcase = true;
@@ -1423,7 +1432,7 @@ function renderShowcase() {
  slideObserver.disconnect();
  slides.innerHTML = projects.map(([slug,title,type],index) => {
   const name = choose(title);
-  const cover = ['cooler','lumos'].includes(slug) ? 'cover' : 0;
+  const cover = showcaseViews[slug] ?? 0;
   const label = choose(['查看项目','View project']);
   return `<section class="showcase-slide" data-slide="${index}" aria-labelledby="showcase-${slug}">
     <a class="showcase-art" href="#case/${slug}" aria-label="${label} · ${name}" tabindex="-1">
